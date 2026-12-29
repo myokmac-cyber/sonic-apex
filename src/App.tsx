@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { WifiOff } from 'lucide-react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { SonicDspEngine } from './audio/dspEngine';
 import { AdvisorPanel } from './components/AdvisorPanel';
 import { DaxProfilesPanel } from './components/DaxProfilesPanel';
@@ -1111,6 +1112,8 @@ export default function App() {
           }
         }}
       />
+
+      <SpeedInsights />
     </div>
   );
 }
