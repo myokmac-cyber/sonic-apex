@@ -1,0 +1,6 @@
+{
+  "name": "Sonic Apex Pro — Mobil Ses Stüdyosu",
+  "description": "10 bantlı parametrik ekolayzer, canlı spektrum, DAX3 IEQ profilleri, çevrimdışı akıllı ses danışmanı ve gerçek zamanlı Web Audio DSP efektleriyle donatılmış mobil ses stüdyosu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

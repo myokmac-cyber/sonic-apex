@@ -1,0 +1,182 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #0A0E14;
+  --color-surface: #111722;
+  --color-surface-elevated: #17202E;
+  --color-hairline: #1F2A3A;
+  --color-hairline-strong: #2E3F56;
+  --color-accent: #22D3EE;
+  --color-accent-dim: #0891B2;
+  --color-amber-warm: #F59E0B;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+    background-color: #0A0E14;
+    color: #E6EDF6;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    background-color: #0A0E14;
+    color: #E6EDF6;
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Custom precision studio range sliders */
+input[type="range"].studio-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].studio-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: #233043;
+}
+
+input[type="range"].studio-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #22D3EE;
+  border: 2px solid #0A0E14;
+  margin-top: -6px;
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.35);
+  transition: transform 0.12s ease;
+}
+
+input[type="range"].studio-range:active::-webkit-slider-thumb {
+  transform: scale(1.18);
+}
+
+input[type="range"].studio-range::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: #233043;
+}
+
+input[type="range"].studio-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #22D3EE;
+  border: 2px solid #0A0E14;
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.35);
+}
+
+input[type="range"].studio-range-amber::-webkit-slider-thumb {
+  background: #F59E0B;
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35);
+}
+
+input[type="range"].studio-range-amber::-moz-range-thumb {
+  background: #F59E0B;
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35);
+}
+
+/* Vertical EQ faders */
+input[type="range"].eq-fader {
+  -webkit-appearance: none;
+  appearance: none;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 28px;
+  height: 172px;
+  background: transparent;
+  touch-action: none;
+  cursor: ns-resize;
+}
+
+input[type="range"].eq-fader::-webkit-slider-runnable-track {
+  width: 4px;
+  border-radius: 9999px;
+  background: #1F2A3A;
+}
+
+input[type="range"].eq-fader::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #E2E8F0 0%, #94A3B8 100%);
+  border: 1px solid #0A0E14;
+  margin-left: -9px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+input[type="range"].eq-fader:focus-visible::-webkit-slider-thumb,
+input[type="range"].eq-fader:active::-webkit-slider-thumb {
+  background: #22D3EE;
+}
+
+input[type="range"].eq-fader::-moz-range-track {
+  width: 4px;
+  border-radius: 9999px;
+  background: #1F2A3A;
+}
+
+input[type="range"].eq-fader::-moz-range-thumb {
+  width: 22px;
+  height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #E2E8F0 0%, #94A3B8 100%);
+  border: 1px solid #0A0E14;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+@keyframes vinyl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-vinyl {
+  animation: vinyl-spin 12s linear infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
